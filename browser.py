@@ -1,5 +1,6 @@
 import socket
 import ssl
+import cache
 
 ENTITIES = {"&lt;": "<", "&gt;": ">"}
 SOCKETS = {}
