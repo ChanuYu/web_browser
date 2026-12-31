@@ -72,7 +72,7 @@ class URL:
                 # return cache
                 pass
 
-            status, response_headers, content = url.request_once()
+            version, status, explanation, response_headers, content = url.request_once()
 
             # Cache Control
             cache_content = response_headers.get("cache-content", None)
@@ -151,7 +151,7 @@ class URL:
             if len(content) != content_len:
                 raise EOFError("Incomplete response body")
 
-        return status, response_headers, content
+        return version, status, explanation, response_headers, content
 
     def inline_data(self):
         return self.data
